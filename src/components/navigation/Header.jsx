@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ChevronDown, Menu, Phone, Mail, MapPin, Calendar, ArrowRight } from "lucide-react";
 import ServicesMenu from "./ServicesMenu";
@@ -18,6 +18,25 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const closeTimerRef = useRef(null);
+
+  const openServicesMenu = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setServicesOpen(true);
+  };
+
+  const scheduleCloseServicesMenu = () => {
+    closeTimerRef.current = setTimeout(() => setServicesOpen(false), 250);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -109,8 +128,8 @@ export default function Header() {
 
             <div
               className="relative"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onMouseEnter={openServicesMenu}
+              onMouseLeave={scheduleCloseServicesMenu}
             >
               <NavLink to="/services" className={navLinkClass}>
                 <span className="flex items-center gap-1">

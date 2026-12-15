@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Button from "../common/Button";
 import ServiceMiniItem from "../services/ServiceMiniItem";
 import StaggerGrid from "../animations/StaggerGrid";
+import Reveal from "../animations/Reveal";
 import { images } from "../../data/images";
 import { services } from "../../data/services";
 
@@ -59,17 +60,15 @@ export default function AboutServices() {
         </motion.div>
 
         <div className="lg:col-span-3">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
-                <span className="h-[2px] w-8 bg-brand-red" />
-                Our Services
-              </span>
-              <h2 className="text-2xl font-extrabold leading-tight text-brand-navy sm:text-3xl">
-                Our Services
-              </h2>
-            </div>
-          </div>
+          <Reveal>
+            <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
+              <span className="h-[2px] w-8 bg-brand-red" />
+              Our Services
+            </span>
+            <h2 className="text-2xl font-extrabold leading-tight text-brand-navy sm:text-3xl">
+              Our Services
+            </h2>
+          </Reveal>
 
           <StaggerGrid className="mt-6 grid grid-cols-3 gap-3 sm:grid-cols-5">
             {services.map((service) => (

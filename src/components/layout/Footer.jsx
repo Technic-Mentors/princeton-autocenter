@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Heart } from "lucide-react";
 import { FacebookIcon, InstagramIcon } from "../common/SocialIcons";
 import { logo } from "../../data/images";
 import { businessInfo } from "../../data/businessInfo";
@@ -103,7 +103,20 @@ export default function Footer() {
 
       <div className="border-t border-white/10 py-5">
         <div className="container-px mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-xs text-white/50 sm:flex-row">
-          <p>&copy; {year} Princeton Auto Repair. All rights reserved.</p>
+          <p className="flex flex-wrap items-center justify-center gap-1.5 text-center sm:justify-start">
+            <span>&copy; {year} Princeton Auto Repair. All rights reserved.</span>
+            <span className="inline-flex items-center gap-1.5">
+              Developed with <Heart className="h-3 w-3 fill-brand-red text-brand-red" /> by{" "}
+              <a
+                href="https://technicmentors.com"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-white/70 hover:text-brand-red"
+              >
+                Technic Mentors
+              </a>
+            </span>
+          </p>
           <div className="flex gap-4">
             <span>Privacy Policy</span>
             <span>Terms &amp; Conditions</span>

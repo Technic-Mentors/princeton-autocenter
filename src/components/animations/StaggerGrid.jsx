@@ -12,15 +12,13 @@ export const staggerItem = {
   show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
 };
 
-export default function StaggerGrid({ children, className = "" }) {
+export default function StaggerGrid({ children, className = "", viewTrigger = true }) {
+  const triggerProps = viewTrigger
+    ? { whileInView: "show", viewport: { once: true, amount: 0.2 } }
+    : { animate: "show" };
+
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.2 }}
-      className={className}
-    >
+    <motion.div variants={container} initial="hidden" {...triggerProps} className={className}>
       {children}
     </motion.div>
   );

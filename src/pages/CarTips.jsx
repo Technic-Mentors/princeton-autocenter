@@ -114,7 +114,7 @@ export default function CarTips() {
           {filtered.length === 0 ? (
             <p className="mt-16 text-center text-brand-muted">No articles match your search.</p>
           ) : (
-            <StaggerGrid className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerGrid viewTrigger={false} className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((post) => (
                 <motion.div key={post.slug} variants={staggerItem}>
                   <Link

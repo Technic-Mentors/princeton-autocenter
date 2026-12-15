@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import Reveal from "../animations/Reveal";
 import { testimonials } from "../../data/testimonials";
 
 function initials(name) {
@@ -36,15 +37,17 @@ export default function Testimonials() {
   return (
     <section className="relative overflow-hidden bg-brand-light py-12 sm:py-16">
       <div className="container-px relative mx-auto max-w-3xl text-center">
-        <span className="mb-2 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
-          <span className="h-[2px] w-8 bg-brand-red" />
-          Testimonials
-        </span>
-        <h2 className="text-2xl font-extrabold leading-tight text-brand-navy sm:text-3xl">
-          What Our Customers Say
-        </h2>
+        <Reveal>
+          <span className="mb-2 inline-flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
+            <span className="h-[2px] w-8 bg-brand-red" />
+            Testimonials
+          </span>
+          <h2 className="text-2xl font-extrabold leading-tight text-brand-navy sm:text-3xl">
+            What Our Customers Say
+          </h2>
+        </Reveal>
 
-        <div className="relative mt-10 min-h-[170px]">
+        <Reveal delay={0.15} className="relative mt-10 min-h-[170px]">
           <Quote className="mx-auto h-9 w-9 text-brand-blue/20" />
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
@@ -74,9 +77,9 @@ export default function Testimonials() {
               </div>
             </motion.div>
           </AnimatePresence>
-        </div>
+        </Reveal>
 
-        <div className="mt-8 flex items-center justify-center gap-4">
+        <Reveal delay={0.25} className="mt-8 flex items-center justify-center gap-4">
           <button
             onClick={prev}
             aria-label="Previous testimonial"
@@ -106,7 +109,7 @@ export default function Testimonials() {
           >
             <ChevronRight className="h-4 w-4" />
           </button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

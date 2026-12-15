@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Calendar } from "lucide-react";
 import StaggerGrid, { staggerItem } from "../animations/StaggerGrid";
+import Reveal from "../animations/Reveal";
 import { DiagonalAccent } from "../common/Decorative";
 import { blogPosts } from "../../data/blogPosts";
 
@@ -19,7 +20,7 @@ export default function CarTipsPreview() {
       <DiagonalAccent className="-right-16 -top-16 opacity-20" />
 
       <div className="container-px relative mx-auto max-w-7xl">
-        <div className="flex items-end justify-between gap-4">
+        <Reveal className="flex items-end justify-between gap-4">
           <div>
             <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
               <span className="h-[2px] w-8 bg-brand-red" />
@@ -35,7 +36,7 @@ export default function CarTipsPreview() {
           >
             View All Articles <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
-        </div>
+        </Reveal>
 
         <StaggerGrid className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-3">
           {latest.map((post) => (

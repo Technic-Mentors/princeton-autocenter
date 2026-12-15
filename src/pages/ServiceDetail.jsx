@@ -96,16 +96,24 @@ export default function ServiceDetail() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
             <Reveal className="relative overflow-hidden rounded-2xl bg-red-50 p-6 ring-1 ring-red-100 sm:p-7">
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5">
-                <img src={service.image} alt="" className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-r from-red-50 via-red-50/70 to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5 overflow-hidden">
+                <img
+                  src={service.image}
+                  alt=""
+                  className="h-full w-full object-cover"
+                  style={{
+                    maskImage: "linear-gradient(to right, transparent, black 45%)",
+                    WebkitMaskImage: "linear-gradient(to right, transparent, black 45%)",
+                  }}
+                />
+                <div className="absolute inset-0 bg-red-50/50 sm:hidden" />
               </div>
               <div className="relative">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-red text-white">
                     <AlertTriangle className="h-5 w-5" />
                   </span>
-                  <div>
+                  <div className="max-w-[78%]">
                     <h2 className="text-lg font-bold text-brand-navy">Common Problems</h2>
                     <p className="text-xs text-brand-muted">Don't ignore these warning signs:</p>
                   </div>
@@ -123,16 +131,24 @@ export default function ServiceDetail() {
               </div>
             </Reveal>
             <Reveal delay={0.1} className="relative overflow-hidden rounded-2xl bg-blue-50 p-6 ring-1 ring-blue-100 sm:p-7">
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5">
-                <img src={images.speedometerCar} alt="" className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-r from-blue-50 via-blue-50/70 to-transparent" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-2/5 overflow-hidden">
+                <img
+                  src={images.speedometerCar}
+                  alt=""
+                  className="h-full w-full object-cover"
+                  style={{
+                    maskImage: "linear-gradient(to right, transparent, black 45%)",
+                    WebkitMaskImage: "linear-gradient(to right, transparent, black 45%)",
+                  }}
+                />
+                <div className="absolute inset-0 bg-blue-50/50 sm:hidden" />
               </div>
               <div className="relative">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-blue text-white">
                     <ShieldCheck className="h-5 w-5" />
                   </span>
-                  <div>
+                  <div className="max-w-[78%]">
                     <h2 className="text-lg font-bold text-brand-navy">What's Included</h2>
                     <p className="text-xs text-brand-muted">Our thorough inspection covers:</p>
                   </div>

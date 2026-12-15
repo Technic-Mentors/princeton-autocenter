@@ -9,24 +9,11 @@ export default function Hero() {
         <img
           src={images.heroWorkshop}
           alt="Princeton Auto Repair workshop"
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-center"
           loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-navy via-brand-navy/70 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/95 via-brand-navy/85 to-brand-navy/90 sm:bg-gradient-to-r sm:from-brand-navy sm:via-brand-navy/70 sm:to-transparent" />
       </div>
-
-      <motion.div
-        className="absolute -right-24 top-16 h-80 w-40 rotate-[18deg] bg-brand-blue/25 blur-[2px]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2 }}
-      />
-      <motion.div
-        className="absolute -right-10 top-16 h-80 w-16 rotate-[18deg] bg-brand-red/30 blur-[2px]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.2, delay: 0.15 }}
-      />
 
       <div className="container-px relative mx-auto flex max-w-7xl flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:py-24">
         <div className="max-w-2xl">

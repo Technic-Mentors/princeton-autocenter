@@ -1,6 +1,7 @@
 import { ShieldCheck, Wrench, Gauge, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import StaggerGrid, { staggerItem } from "../animations/StaggerGrid";
+import Reveal from "../animations/Reveal";
 import { DiagonalAccent, RingAccent } from "../common/Decorative";
 
 const points = [
@@ -17,13 +18,15 @@ export default function WhyChooseUs() {
       <RingAccent className="-right-16 bottom-[-90px] hidden lg:block" />
 
       <div className="container-px relative mx-auto max-w-7xl">
-        <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
-          <span className="h-[2px] w-8 bg-brand-red" />
-          Why Choose Us
-        </span>
-        <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
-          A Shop Built Around Your Trust
-        </h2>
+        <Reveal>
+          <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
+            <span className="h-[2px] w-8 bg-brand-red" />
+            Why Choose Us
+          </span>
+          <h2 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl">
+            A Shop Built Around Your Trust
+          </h2>
+        </Reveal>
 
         <StaggerGrid className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {points.map(({ icon: ItemIcon, title, text }) => (
