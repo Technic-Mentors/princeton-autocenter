@@ -174,7 +174,7 @@ export default function AppointmentWizard({ initialValues }) {
       <div className="rounded-3xl bg-white p-6 shadow-2xl shadow-brand-navy/20 ring-1 ring-black/5 sm:p-10">
         <ProgressSteps current={stepperMap[step].current} done={stepperMap[step].done} />
 
-        <div className="relative mt-10 min-h-[320px] overflow-hidden">
+        <div className="relative mt-10 min-h-[320px] overflow-visible">
           <AnimatePresence mode="wait" custom={direction}>
             <motion.div
               key={step}
