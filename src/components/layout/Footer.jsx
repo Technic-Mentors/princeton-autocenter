@@ -1,0 +1,115 @@
+import { Link } from "react-router-dom";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { FacebookIcon, InstagramIcon } from "../common/SocialIcons";
+import { logo } from "../../data/images";
+import { businessInfo } from "../../data/businessInfo";
+import { services } from "../../data/services";
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative overflow-hidden bg-brand-navy pt-12 text-white/70">
+      <div className="container-px relative mx-auto grid max-w-7xl grid-cols-1 gap-8 pb-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <img src={logo} alt="Princeton Auto Repair" className="h-14 w-auto" />
+          <p className="mt-4 text-sm leading-relaxed">
+            Your trusted partner for quality auto repair and maintenance in Princeton, NJ.
+          </p>
+          <div className="mt-5 flex items-center gap-3">
+            <a
+              href={businessInfo.social.facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-red"
+            >
+              <FacebookIcon className="h-4 w-4" />
+            </a>
+            <a
+              href={businessInfo.social.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-red"
+            >
+              <InstagramIcon className="h-4 w-4" />
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wide text-white">Quick Links</h4>
+          <ul className="space-y-2.5 text-sm">
+            <li><Link to="/" className="hover:text-brand-red">Home</Link></li>
+            <li><Link to="/services" className="hover:text-brand-red">Services</Link></li>
+            <li><Link to="/car-tips" className="hover:text-brand-red">Car Tips</Link></li>
+            <li><Link to="/podcast" className="hover:text-brand-red">Our Podcast</Link></li>
+            <li><Link to="/gallery" className="hover:text-brand-red">Gallery</Link></li>
+            <li><Link to="/contact" className="hover:text-brand-red">Contact Us</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wide text-white">All Services</h4>
+          <ul className="space-y-2.5 text-sm">
+            {services.slice(0, 5).map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`} className="hover:text-brand-red">{s.title}</Link>
+              </li>
+            ))}
+            <li>
+              <Link to="/services" className="font-semibold text-brand-red hover:text-white">
+                View All &rarr;
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wide text-white">Contact Us</h4>
+          <ul className="space-y-3 text-sm">
+            <li className="flex items-start gap-2">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+              <a href={businessInfo.phoneHref} className="hover:text-brand-red">{businessInfo.phone}</a>
+            </li>
+            <li className="flex items-start gap-2">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+              <a href={`mailto:${businessInfo.email}`} className="break-all hover:text-brand-red">{businessInfo.email}</a>
+            </li>
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+              <span>{businessInfo.address.full}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wide text-white">Business Hours</h4>
+          <ul className="space-y-3 text-sm">
+            {businessInfo.hours.map((h) => (
+              <li key={h.days} className="flex items-start gap-2">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                <span>
+                  {h.days}
+                  <br />
+                  <span className="text-white/50">{h.time}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10 py-5">
+        <div className="container-px mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-xs text-white/50 sm:flex-row">
+          <p>&copy; {year} Princeton Auto Repair. All rights reserved.</p>
+          <div className="flex gap-4">
+            <span>Privacy Policy</span>
+            <span>Terms &amp; Conditions</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
