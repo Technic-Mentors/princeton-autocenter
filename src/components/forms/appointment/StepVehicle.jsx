@@ -36,6 +36,7 @@ export default function StepVehicle({ values, errors, onChange }) {
     } else if (event.key === "Escape" && yearOpen) {
       event.preventDefault();
       setYearOpen(false);
+      yearSelectRef.current?.focus();
     }
   };
 
