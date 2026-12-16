@@ -18,7 +18,7 @@ export const blogPosts = [
       "Strange noises, warning lights, and power loss can all signal engine trouble. Here's what to watch for and when to get it checked.",
     image: images.engineRepair,
     date: "2026-11-12",
-    author: "Princeton Auto Repair Team",
+    author: "Princeton Auto Care Team",
     featured: true,
     content: [
       "Your engine rarely fails without warning. In most cases, it gives you several signals long before a serious breakdown — the key is knowing what to look and listen for.",
@@ -36,7 +36,7 @@ export const blogPosts = [
       "Regular tire rotation extends tire life and improves handling. Here's how often you should do it and why it matters.",
     image: images.tireService,
     date: "2026-10-28",
-    author: "Princeton Auto Repair Team",
+    author: "Princeton Auto Care Team",
     featured: false,
     content: [
       "Tire rotation moves each tire to a different position on your vehicle to promote even tread wear across all four tires.",
@@ -53,7 +53,7 @@ export const blogPosts = [
       "Cold weather is tough on vehicles. Use this checklist to make sure your car is ready for winter driving conditions.",
     image: images.carBattery,
     date: "2026-11-02",
-    author: "Princeton Auto Repair Team",
+    author: "Princeton Auto Care Team",
     featured: false,
     content: [
       "Cold temperatures put extra strain on your battery, tires, fluids, and belts. A pre-winter inspection can help you avoid getting stranded.",
@@ -70,7 +70,7 @@ export const blogPosts = [
       "A check engine light can mean a dozen different things. Here's how to tell the difference between minor and serious issues.",
     image: images.engineComponents,
     date: "2026-09-18",
-    author: "Princeton Auto Repair Team",
+    author: "Princeton Auto Care Team",
     featured: false,
     content: [
       "The check engine light is triggered whenever your vehicle's computer detects a reading outside of normal parameters.",
@@ -87,7 +87,7 @@ export const blogPosts = [
       "Squealing, grinding, and vibration are just a few signs your brake pads may need attention. Here's the full list.",
     image: images.brakeRepair,
     date: "2026-08-22",
-    author: "Princeton Auto Repair Team",
+    author: "Princeton Auto Care Team",
     featured: false,
     content: [
       "Brake pads wear down gradually, which means the warning signs can be subtle at first.",
@@ -104,7 +104,7 @@ export const blogPosts = [
       "Oil changes are the simplest way to protect your engine. Here's what happens when you skip them — and how often you really need one.",
     image: images.modernWorkshop,
     date: "2026-07-15",
-    author: "Princeton Auto Repair Team",
+    author: "Princeton Auto Care Team",
     featured: false,
     content: [
       "Engine oil lubricates moving parts, reduces friction, and helps regulate engine temperature. Over time, oil breaks down and loses its effectiveness.",

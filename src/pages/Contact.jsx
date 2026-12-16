@@ -7,7 +7,14 @@ import { businessInfo } from "../data/businessInfo";
 import { images } from "../data/images";
 
 const infoCards = [
-  { icon: Phone, label: "Call Us", value: businessInfo.phone, href: businessInfo.phoneHref },
+  {
+    icon: Phone,
+    label: "Call Us",
+    value: businessInfo.phone,
+    href: businessInfo.phoneHref,
+    value2: businessInfo.phone2,
+    href2: businessInfo.phone2Href,
+  },
   { icon: Mail, label: "Email Us", value: businessInfo.email, href: `mailto:${businessInfo.email}` },
   { icon: MapPin, label: "Visit Us", value: businessInfo.address.full },
 ];
@@ -26,7 +33,7 @@ export default function Contact() {
       <section className="bg-white py-10 sm:py-14">
         <div className="container-px mx-auto max-w-7xl">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {infoCards.map(({ icon: ItemIcon, label, value, href }) => (
+            {infoCards.map(({ icon: ItemIcon, label, value, href, value2, href2 }) => (
               <Reveal key={label} className="flex items-center gap-4 rounded-2xl bg-brand-light p-6">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-blue text-white">
                   <ItemIcon className="h-5 w-5" />
@@ -39,6 +46,11 @@ export default function Contact() {
                     </a>
                   ) : (
                     <p className="font-semibold text-brand-navy">{value}</p>
+                  )}
+                  {value2 && (
+                    <a href={href2} className="block font-semibold text-brand-navy hover:text-brand-blue">
+                      {value2}
+                    </a>
                   )}
                 </div>
               </Reveal>
@@ -77,7 +89,7 @@ export default function Contact() {
 
               <div className="overflow-hidden rounded-2xl ring-1 ring-black/5">
                 <iframe
-                  title="Princeton Auto Repair location"
+                  title="Princeton Auto Care location"
                   src={businessInfo.mapEmbedSrc}
                   className="h-64 w-full"
                   loading="lazy"

@@ -27,6 +27,8 @@ import {
   ShieldAlert,
   Thermometer,
   RefreshCw,
+  Flame,
+  PaintBucket,
 } from "lucide-react";
 
 const iconMap = {
@@ -58,6 +60,8 @@ const iconMap = {
   ShieldAlert,
   Thermometer,
   RefreshCw,
+  Flame,
+  PaintBucket,
 };
 
 export default function Icon({ name, className = "", strokeWidth = 2 }) {

@@ -38,7 +38,7 @@ export default function Login() {
         className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-2xl"
       >
         <div className="flex flex-col items-center text-center">
-          <img src={logo} alt="Princeton Auto Repair" className="h-16 w-auto" />
+          <img src={logo} alt="Princeton Auto Care" className="h-20 w-auto" />
           <h1 className="mt-4 text-xl font-extrabold text-brand-navy">Admin Login</h1>
           <p className="mt-1 text-sm text-brand-muted">Sign in to manage your website.</p>
         </div>

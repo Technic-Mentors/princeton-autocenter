@@ -61,10 +61,16 @@ export default function Header() {
       >
         <div className="container-px mx-auto flex max-w-7xl items-center justify-between">
           <div className="flex items-center gap-5 text-xs text-white/80">
-            <a href={businessInfo.phoneHref} className="flex items-center gap-1.5 hover:text-white">
+            <span className="flex items-center gap-1.5">
               <Phone className="h-3.5 w-3.5 text-brand-red" />
-              {businessInfo.phone}
-            </a>
+              <a href={businessInfo.phoneHref} className="hover:text-white">
+                {businessInfo.phone}
+              </a>
+              <span className="text-white/30">/</span>
+              <a href={businessInfo.phone2Href} className="hover:text-white">
+                {businessInfo.phone2}
+              </a>
+            </span>
             <a href={`mailto:${businessInfo.email}`} className="flex items-center gap-1.5 hover:text-white">
               <Mail className="h-3.5 w-3.5 text-brand-red" />
               {businessInfo.email}
@@ -116,14 +122,17 @@ export default function Header() {
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logo}
-              alt="Princeton Auto Repair"
-              className="h-12 w-auto sm:h-14"
+              alt="Princeton Auto Care"
+              className="h-14 w-auto sm:h-16"
             />
           </Link>
 
           <nav className="hidden items-center gap-7 lg:flex">
             <NavLink to="/" end className={navLinkClass}>
               Home
+            </NavLink>
+            <NavLink to="/about" className={navLinkClass}>
+              About Us
             </NavLink>
 
             <div

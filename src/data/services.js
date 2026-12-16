@@ -1,4 +1,5 @@
 import { serviceImages } from "./images";
+import { images } from "./images";
 
 export const services = [
   {
@@ -433,6 +434,182 @@ export const services = [
       },
     ],
     related: ["engine-repair", "air-filter-replacement", "car-diagnostics"],
+  },
+  {
+    slug: "diesel-engine-repair",
+    title: "Diesel Engine Repair & Smog Inspection",
+    icon: "Flame",
+    cardCaption: "Diesel know-how, done right.",
+    image: images.engineComponents,
+    shortDescription:
+      "Specialized diesel engine diagnostics, repair, and New Jersey smog inspection services.",
+    tagline: { line1: "Diesel Expertise,", line2: "Done Right" },
+    benefitsIntro: "Specialized diesel care backed by inspection-ready results.",
+    intro:
+      "Diesel engines run differently than gas engines, and they deserve technicians who know the difference. From fuel injection issues to emissions testing, our team handles diesel repair and New Jersey smog inspections with the specialized knowledge diesel vehicles require.",
+    commonProblems: [
+      "Hard starting or rough idling",
+      "Excessive black or white smoke from the exhaust",
+      "Failed or upcoming smog/emissions inspection",
+      "Loss of power under load",
+      "Unusual knocking from the engine",
+    ],
+    whatsIncluded: [
+      "Diesel engine diagnostics and inspection",
+      "Fuel injection system testing",
+      "State smog/emissions inspection",
+      "Exhaust and emissions system check",
+      "Repair recommendations and cost estimate",
+    ],
+    benefits: [
+      { icon: "ShieldCheck", text: "Pass inspection with confidence" },
+      { icon: "Gauge", text: "Restored diesel performance" },
+      { icon: "Hourglass", text: "Longer engine lifespan" },
+      { icon: "DollarSign", text: "Avoid costly injector damage" },
+    ],
+    faqs: [
+      {
+        q: "Do you perform state smog/emissions inspections?",
+        a: "Yes, we perform New Jersey smog and emissions inspections along with any repairs needed to help your vehicle pass.",
+      },
+      {
+        q: "Are diesel engines more expensive to repair than gas engines?",
+        a: "Diesel repairs can cost more due to specialized parts and fuel systems, but routine maintenance helps avoid the most expensive failures.",
+      },
+    ],
+    related: ["engine-repair", "fuel-system-repair", "car-diagnostics"],
+  },
+  {
+    slug: "fuel-system-repair",
+    title: "Fuel System Repair & Replacement",
+    icon: "Fuel",
+    cardCaption: "Smooth, efficient fuel delivery.",
+    image: images.speedometerCar,
+    shortDescription:
+      "Fuel pump, injector, and fuel line repair to keep your engine running efficiently.",
+    tagline: { line1: "Fuel Delivery,", line2: "Done Right" },
+    benefitsIntro: "Reliable fuel delivery for smoother starts and better mileage.",
+    intro:
+      "A healthy fuel system is essential for smooth starts, steady acceleration, and good fuel economy. We diagnose and repair fuel pumps, injectors, filters, and lines to restore proper fuel delivery to your engine.",
+    commonProblems: [
+      "Engine sputtering or hesitating during acceleration",
+      "Difficulty starting or long cranking times",
+      "Reduced fuel economy",
+      "Fuel odor near the vehicle",
+      "Engine stalling at idle or low speed",
+    ],
+    whatsIncluded: [
+      "Fuel pump and pressure testing",
+      "Fuel injector cleaning and testing",
+      "Fuel filter and line inspection",
+      "Leak detection and repair",
+      "Post-repair performance verification",
+    ],
+    benefits: [
+      { icon: "Fuel", text: "Improved fuel efficiency" },
+      { icon: "Gauge", text: "Smoother acceleration" },
+      { icon: "ShieldCheck", text: "Reduced risk of stalling or breakdown" },
+      { icon: "DollarSign", text: "Prevent costlier engine damage" },
+    ],
+    faqs: [
+      {
+        q: "What are signs of a failing fuel pump?",
+        a: "Difficulty starting, sputtering at highway speeds, and a whining noise from the fuel tank are common warning signs.",
+      },
+      {
+        q: "How often should fuel filters be replaced?",
+        a: "Most manufacturers recommend every 20,000–30,000 miles, though this varies by vehicle.",
+      },
+    ],
+    related: ["engine-repair", "diesel-engine-repair", "car-diagnostics"],
+  },
+  {
+    slug: "electrical-repair",
+    title: "Auto Electrical Repair & Maintenance",
+    icon: "Zap",
+    cardCaption: "Wiring, sensors, and electronics.",
+    image: images.carBattery,
+    shortDescription:
+      "Diagnosis and repair of wiring, sensors, lighting, and electrical system issues.",
+    tagline: { line1: "Electrical Issues,", line2: "Fully Resolved" },
+    benefitsIntro: "Accurate electrical diagnostics so problems get fixed right the first time.",
+    intro:
+      "Modern vehicles depend on dozens of electrical circuits and sensors working together. From dead shorts to flickering lights and failing sensors, our technicians trace electrical issues to their source and repair them correctly.",
+    commonProblems: [
+      "Dashboard warning lights that won't clear",
+      "Flickering or non-working headlights and taillights",
+      "Dead or draining battery",
+      "Power windows, locks, or accessories not working",
+      "Intermittent electrical faults",
+    ],
+    whatsIncluded: [
+      "Full electrical system diagnostics",
+      "Wiring and connector inspection",
+      "Sensor testing and replacement",
+      "Lighting and accessory circuit repair",
+      "Battery and charging system check",
+    ],
+    benefits: [
+      { icon: "Zap", text: "Reliable electrical performance" },
+      { icon: "Eye", text: "Accurate fault-finding, no guesswork" },
+      { icon: "ShieldCheck", text: "Safer driving with working lights and signals" },
+      { icon: "Smile", text: "Peace of mind on every drive" },
+    ],
+    faqs: [
+      {
+        q: "Why is my dashboard warning light staying on?",
+        a: "It usually points to a sensor or circuit fault. A full diagnostic scan will identify the exact cause.",
+      },
+      {
+        q: "Can you fix intermittent electrical issues?",
+        a: "Yes, intermittent faults take more time to trace, but our diagnostic process is built to find issues that come and go.",
+      },
+    ],
+    related: ["battery-maintenance", "car-diagnostics", "check-engine-light"],
+  },
+  {
+    slug: "collision-repair-painting",
+    title: "Collision Repair & Painting",
+    icon: "PaintBucket",
+    cardCaption: "Restore your vehicle's finish.",
+    image: images.modernWorkshop,
+    shortDescription:
+      "Collision repair and professional painting services to restore your vehicle's look and structure.",
+    tagline: { line1: "Like It Never", line2: "Happened" },
+    benefitsIntro: "Quality bodywork and paint matching that restores your vehicle inside and out.",
+    intro:
+      "From minor dents and scrapes to full collision repair, our team restores both the structure and finish of your vehicle. We handle bodywork, panel repair, and professional painting with careful color matching.",
+    commonProblems: [
+      "Collision or accident damage",
+      "Dents, dings, and scrapes",
+      "Chipped, faded, or mismatched paint",
+      "Misaligned panels or doors after an impact",
+      "Rust forming at damaged paint spots",
+    ],
+    whatsIncluded: [
+      "Collision damage assessment",
+      "Panel repair and alignment",
+      "Dent and bodywork repair",
+      "Professional color-matched painting",
+      "Final quality and finish inspection",
+    ],
+    benefits: [
+      { icon: "ShieldCheck", text: "Restored structural safety" },
+      { icon: "Smile", text: "Like-new appearance" },
+      { icon: "Eye", text: "Seamless color matching" },
+      { icon: "DollarSign", text: "Protect your vehicle's resale value" },
+    ],
+    faqs: [
+      {
+        q: "Can you match my vehicle's exact paint color?",
+        a: "Yes, we use professional color-matching to blend repairs seamlessly with your vehicle's existing paint.",
+      },
+      {
+        q: "Do you work with insurance claims?",
+        a: "We can provide repair estimates and documentation to support your insurance claim process.",
+      },
+    ],
+    related: ["engine-repair", "brake-service", "tire-shop"],
   },
 ];
 

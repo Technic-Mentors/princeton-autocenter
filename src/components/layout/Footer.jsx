@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-brand-navy pt-12 text-white/70">
       <div className="container-px relative mx-auto grid max-w-7xl grid-cols-1 gap-8 pb-10 sm:grid-cols-2 lg:grid-cols-5">
         <div className="sm:col-span-2 lg:col-span-1">
-          <img src={logo} alt="Princeton Auto Repair" className="h-14 w-auto" />
+          <img src={logo} alt="Princeton Auto Care" className="h-16 w-auto" />
           <p className="mt-4 text-sm leading-relaxed">
             Your trusted partner for quality auto repair and maintenance in Princeton, NJ.
           </p>
@@ -42,6 +42,7 @@ export default function Footer() {
           <h4 className="mb-4 text-sm font-bold uppercase tracking-wide text-white">Quick Links</h4>
           <ul className="space-y-2.5 text-sm">
             <li><Link to="/" className="hover:text-brand-red">Home</Link></li>
+            <li><Link to="/about" className="hover:text-brand-red">About Us</Link></li>
             <li><Link to="/services" className="hover:text-brand-red">Services</Link></li>
             <li><Link to="/car-tips" className="hover:text-brand-red">Car Tips</Link></li>
             <li><Link to="/podcast" className="hover:text-brand-red">Our Podcast</Link></li>
@@ -71,7 +72,10 @@ export default function Footer() {
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-2">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
-              <a href={businessInfo.phoneHref} className="hover:text-brand-red">{businessInfo.phone}</a>
+              <span className="flex flex-col">
+                <a href={businessInfo.phoneHref} className="hover:text-brand-red">{businessInfo.phone}</a>
+                <a href={businessInfo.phone2Href} className="hover:text-brand-red">{businessInfo.phone2}</a>
+              </span>
             </li>
             <li className="flex items-start gap-2">
               <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
@@ -104,7 +108,7 @@ export default function Footer() {
       <div className="border-t border-white/10 py-5">
         <div className="container-px mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-xs text-white/50 sm:flex-row">
           <p className="flex flex-wrap items-center justify-center gap-1.5 text-center sm:justify-start">
-            <span>&copy; {year} Princeton Auto Repair. All rights reserved.</span>
+            <span>&copy; {year} Princeton Auto Care. All rights reserved.</span>
             <span className="inline-flex items-center gap-1.5">
               Developed with <Heart className="h-3 w-3 fill-brand-red text-brand-red" /> by{" "}
               <a

@@ -36,4 +36,4 @@ export const serviceImages = {
   oilLubeFilter: "/images/services/10-oil-lube-filter-change.jpg",
 };
 
-export const logo = "/assets/logo.webp";
+export const logo = "/assets/logo.png";

@@ -22,7 +22,7 @@ export default function AboutServices() {
         >
           <span className="mb-2 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red">
             <span className="h-[2px] w-8 bg-brand-red" />
-            About Princeton Auto Repair
+            About Princeton Auto Care
           </span>
           <h2 className="text-2xl font-extrabold leading-tight text-brand-navy sm:text-3xl">
             Built on Trust, Driven by Quality
@@ -31,7 +31,7 @@ export default function AboutServices() {
           <div className="relative mt-5">
             <img
               src={images.modernWorkshop}
-              alt="Inside Princeton Auto Repair's workshop"
+              alt="Inside Princeton Auto Care's workshop"
               className="h-56 w-full rounded-2xl object-cover shadow-lg shadow-brand-navy/15"
               loading="lazy"
             />
@@ -48,9 +48,11 @@ export default function AboutServices() {
           </div>
 
           <p className="mt-7 text-sm leading-relaxed text-brand-muted">
-            We are committed to providing top-quality automotive repair and
-            maintenance services in Princeton. Our experienced technicians
-            ensure your vehicle stays safe and reliable on the road.
+            Princeton Auto Care is the trusted name in auto repair and car
+            performance upgrades in Princeton, NJ. We're a family-owned shop
+            with ASE certified mechanics, backing every job — from engine and
+            brake repair to A/C, electrical, and diagnostics — with a 100%
+            satisfaction guarantee.
           </p>
           <div className="mt-5">
             <Button to="/contact" variant="secondary">
