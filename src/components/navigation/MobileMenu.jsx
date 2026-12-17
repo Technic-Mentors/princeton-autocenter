@@ -37,7 +37,7 @@ export default function MobileMenu({ open, onClose }) {
             className="absolute right-0 top-0 h-full w-[85%] max-w-sm overflow-y-auto bg-brand-navy px-6 py-6"
           >
             <div className="flex items-center justify-between">
-              <img src={logo} alt="Princeton Auto Care" className="h-14 w-auto" />
+              <img src={logo} alt="Princeton Auto Center" className="h-14 w-auto" />
               <button
                 onClick={onClose}
                 aria-label="Close menu"

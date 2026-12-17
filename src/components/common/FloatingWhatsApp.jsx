@@ -4,7 +4,7 @@ import { businessInfo } from "../../data/businessInfo";
 
 export default function FloatingWhatsApp() {
   const digits = businessInfo.phoneHref.replace(/[^\d]/g, "");
-  const message = encodeURIComponent("Hi! I'd like to ask about a service at Princeton Auto Care.");
+  const message = encodeURIComponent("Hi! I'd like to ask about a service at Princeton Auto Center.");
 
   return (
     <motion.a

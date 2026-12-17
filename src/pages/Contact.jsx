@@ -89,7 +89,7 @@ export default function Contact() {
 
               <div className="overflow-hidden rounded-2xl ring-1 ring-black/5">
                 <iframe
-                  title="Princeton Auto Care location"
+                  title="Princeton Auto Center location"
                   src={businessInfo.mapEmbedSrc}
                   className="h-64 w-full"
                   loading="lazy"

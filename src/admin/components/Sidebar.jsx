@@ -29,7 +29,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
   const content = (
     <div className="flex h-full flex-col bg-brand-navy">
       <div className="flex items-center justify-between px-5 py-5">
-        <img src={logo} alt="Princeton Auto Care" className="h-12 w-auto" />
+        <img src={logo} alt="Princeton Auto Center" className="h-12 w-auto" />
         <button onClick={onClose} className="text-white/70 hover:text-white lg:hidden">
           <X className="h-5 w-5" />
         </button>
@@ -51,7 +51,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
           </NavLink>
         ))}
       </nav>
-      <div className="px-5 py-4 text-xs text-white/40">Princeton Auto Care Admin</div>
+      <div className="px-5 py-4 text-xs text-white/40">Princeton Auto Center Admin</div>
     </div>
   );
 

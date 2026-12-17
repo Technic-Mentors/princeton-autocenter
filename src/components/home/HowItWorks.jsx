@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import StaggerGrid, { staggerItem } from "../animations/StaggerGrid";
 
 const steps = [
-  { icon: Car, title: "Choose Your Service", text: "Pick from any of our ten expert automotive services." },
+  { icon: Car, title: "Choose Your Service", text: "Pick from our range of expert automotive services." },
   { icon: CalendarCheck, title: "Schedule an Appointment", text: "Select a date and time that fits your schedule." },
   { icon: CheckCircle2, title: "Get Your Vehicle Serviced", text: "Our technicians take care of the rest, start to finish." },
 ];

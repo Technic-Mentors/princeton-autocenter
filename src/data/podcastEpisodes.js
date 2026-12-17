@@ -1,9 +1,9 @@
 export const podcastInfo = {
-  showName: "Princeton Auto Care Podcast",
+  showName: "Princeton Auto Center Podcast",
   description:
-    "Tips, stories, and straight answers about keeping your vehicle running strong — hosted by the Princeton Auto Care team.",
+    "Tips, stories, and straight answers about keeping your vehicle running strong — hosted by the Princeton Auto Center team.",
   spotifySearchUrl:
-    "https://open.spotify.com/search/Princeton%20Auto%20Care",
+    "https://open.spotify.com/search/Princeton%20Auto%20Center",
 };
 
 export const podcastEpisodes = [

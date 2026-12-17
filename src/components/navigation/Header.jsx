@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ChevronDown, Menu, Phone, Mail, MapPin, Calendar, ArrowRight } from "lucide-react";
+import { ChevronDown, Menu, Phone, Mail, MapPin, ArrowRight } from "lucide-react";
 import ServicesMenu from "./ServicesMenu";
 import MobileMenu from "./MobileMenu";
-import { FacebookIcon, InstagramIcon } from "../common/SocialIcons";
 import { logo } from "../../data/images";
 import { businessInfo } from "../../data/businessInfo";
 
@@ -54,64 +53,40 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div
-        className={`hidden overflow-hidden bg-brand-navy transition-all duration-300 lg:block ${
-          scrolled ? "max-h-0 opacity-0" : "max-h-16 py-2 opacity-100"
-        }`}
-      >
+      <div className="hidden bg-brand-navy py-2 lg:block">
         <div className="container-px mx-auto flex max-w-7xl items-center justify-between">
-          <div className="flex items-center gap-5 text-xs text-white/80">
-            <span className="flex items-center gap-1.5">
-              <Phone className="h-3.5 w-3.5 text-brand-red" />
-              <a href={businessInfo.phoneHref} className="hover:text-white">
-                {businessInfo.phone}
-              </a>
-              <span className="text-white/30">/</span>
-              <a href={businessInfo.phone2Href} className="hover:text-white">
-                {businessInfo.phone2}
-              </a>
-            </span>
-            <a href={`mailto:${businessInfo.email}`} className="flex items-center gap-1.5 hover:text-white">
-              <Mail className="h-3.5 w-3.5 text-brand-red" />
-              {businessInfo.email}
-            </a>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-brand-red" />
-              {businessInfo.address.full}
-            </span>
-          </div>
+        <div className="flex items-center gap-2 text-sm font-extrabold tracking-wide text-white">
+          <MapPin className="h-4 w-4 shrink-0 text-brand-red" />
+          <span>
+            {businessInfo.address.full}
+          </span>
+        </div>
 
-          <div className="flex items-center gap-4">
-            <div className="flex items-center gap-2 text-xs text-white/80">
-              Follow Us:
-              <a
-                href={businessInfo.social.facebook}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-red"
-              >
-                <FacebookIcon className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={businessInfo.social.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 transition-colors hover:bg-brand-red"
-              >
-                <InstagramIcon className="h-3.5 w-3.5" />
-              </a>
-            </div>
-            <Link
-              to="/appointments"
-              className="inline-flex items-center gap-1.5 rounded-full bg-brand-red px-4 py-1.5 text-xs font-bold text-white transition-colors hover:bg-brand-red-dark"
+        <div className="flex items-center gap-6">
+          <div className="flex items-center gap-5">
+            <a
+              href={businessInfo.phoneHref}
+              className="inline-flex items-center gap-2 text-base font-extrabold tracking-wide text-white transition-colors hover:text-brand-red"
             >
-              <Calendar className="h-3.5 w-3.5" />
-              Book an Appointment
-              <ArrowRight className="h-3 w-3" />
-            </Link>
+              <Phone className="h-4 w-4 text-brand-red" />
+              {businessInfo.phone}
+            </a>
+            <a
+              href={businessInfo.phone2Href}
+              className="inline-flex items-center gap-2 text-base font-extrabold tracking-wide text-white transition-colors hover:text-brand-red"
+            >
+              <Phone className="h-4 w-4 text-brand-red" />
+              {businessInfo.phone2}
+            </a>
           </div>
+          <a
+            href={`mailto:${businessInfo.email}`}
+            className="inline-flex items-center gap-2 text-sm font-bold text-white transition-colors hover:text-brand-red"
+          >
+            <Mail className="h-4 w-4 text-brand-red" />
+            {businessInfo.email}
+          </a>
+        </div>
         </div>
       </div>
 
@@ -122,7 +97,7 @@ export default function Header() {
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logo}
-              alt="Princeton Auto Care"
+              alt="Princeton Auto Center"
               className="h-14 w-auto sm:h-16"
             />
           </Link>

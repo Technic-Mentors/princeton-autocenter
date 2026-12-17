@@ -27,7 +27,7 @@ export default function Gallery() {
     <>
       <PageHero
         eyebrow="Our Gallery"
-        title="A Look Inside Princeton Auto Care"
+        title="A Look Inside Princeton Auto Center"
         description="Browse our workshop, equipment, and real repairs across every category of service we offer."
         image={images.checkeredRacing}
         crumb="Gallery"

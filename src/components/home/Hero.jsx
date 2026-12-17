@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="absolute inset-0">
         <img
           src={images.heroWorkshop}
-          alt="Princeton Auto Care workshop"
+          alt="Princeton Auto Center workshop"
           className="h-full w-full object-cover object-center"
           loading="eager"
         />
@@ -24,7 +24,7 @@ export default function Hero() {
             className="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-red sm:text-sm"
           >
             <span className="h-[2px] w-8 bg-brand-red" />
-            Princeton Auto Care
+            Princeton Auto Center
           </motion.span>
 
           <motion.h1

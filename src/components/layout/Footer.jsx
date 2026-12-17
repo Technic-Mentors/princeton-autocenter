@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-brand-navy pt-12 text-white/70">
       <div className="container-px relative mx-auto grid max-w-7xl grid-cols-1 gap-8 pb-10 sm:grid-cols-2 lg:grid-cols-5">
         <div className="sm:col-span-2 lg:col-span-1">
-          <img src={logo} alt="Princeton Auto Care" className="h-16 w-auto" />
+          <img src={logo} alt="Princeton Auto Center" className="h-16 w-auto" />
           <p className="mt-4 text-sm leading-relaxed">
             Your trusted partner for quality auto repair and maintenance in Princeton, NJ.
           </p>
@@ -108,7 +108,7 @@ export default function Footer() {
       <div className="border-t border-white/10 py-5">
         <div className="container-px mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 text-xs text-white/50 sm:flex-row">
           <p className="flex flex-wrap items-center justify-center gap-1.5 text-center sm:justify-start">
-            <span>&copy; {year} Princeton Auto Care. All rights reserved.</span>
+            <span>&copy; {year} Princeton Auto Center. All rights reserved.</span>
             <span className="inline-flex items-center gap-1.5">
               Developed with <Heart className="h-3 w-3 fill-brand-red text-brand-red" /> by{" "}
               <a

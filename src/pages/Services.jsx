@@ -11,7 +11,7 @@ export default function Services() {
       <PageHero
         eyebrow="Our Services"
         title="Our Services"
-        description="Complete automotive care under one roof."
+        description="Scheduled maintenance, flat tire and brake repairs, battery replacement, diagnostics, and engine overhauls—with free local pickup and delivery."
         image={images.speedometerBackground}
         crumb="Services"
       />

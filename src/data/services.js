@@ -611,6 +611,44 @@ export const services = [
     ],
     related: ["engine-repair", "brake-service", "tire-shop"],
   },
+  {
+    slug: "local-pickup-delivery",
+    title: "Free Local Pickup & Delivery",
+    icon: "Car",
+    cardCaption: "Convenient service, from pickup to return.",
+    image: images.heroWorkshop,
+    shortDescription:
+      "Free local vehicle pickup and delivery when you arrange service with our team.",
+    tagline: { line1: "Service Made", line2: "More Convenient" },
+    benefitsIntro: "Local pickup and delivery makes it easier to get your vehicle serviced.",
+    intro:
+      "The Princeton Auto Center Google Maps listing offers free local pickup and delivery. Contact our team to confirm availability for your location and arrange a pickup time.",
+    commonProblems: [
+      "You need vehicle service but cannot bring your car to the shop",
+    ],
+    whatsIncluded: [
+      "Coordinate a local pickup time with our team",
+      "Vehicle pickup for your scheduled service",
+      "Delivery after service is complete",
+    ],
+    benefits: [
+      { icon: "Car", text: "Convenient local vehicle pickup" },
+      { icon: "CalendarCheck", text: "Arrange a time with our team" },
+      { icon: "CheckCircle2", text: "Vehicle delivered after service" },
+      { icon: "DollarSign", text: "Pickup and delivery described as free" },
+    ],
+    faqs: [
+      {
+        q: "Is local pickup and delivery available?",
+        a: "Our Google Maps listing describes free local pickup and delivery. Contact us to confirm availability for your address and schedule.",
+      },
+      {
+        q: "How do I arrange pickup?",
+        a: "Contact Princeton Auto Center to coordinate pickup details and your vehicle's service appointment.",
+      },
+    ],
+    related: ["engine-repair", "car-diagnostics", "oil-lube-filter"],
+  },
 ];
 
 export const getServiceBySlug = (slug) =>

@@ -21,7 +21,7 @@ export default function About() {
     <>
       <PageHero
         eyebrow="About Us"
-        title="About Princeton Auto Care"
+        title="About Princeton Auto Center"
         description="Family-owned, ASE certified, and committed to 100% customer satisfaction in Princeton, NJ."
         image={images.workshopLight}
         crumb="About Us"
@@ -33,7 +33,7 @@ export default function About() {
             <div className="relative">
               <img
                 src={images.heroWorkshop}
-                alt="Inside Princeton Auto Care's workshop"
+                alt="Inside Princeton Auto Center's workshop"
                 className="h-72 w-full rounded-2xl object-cover shadow-lg shadow-brand-navy/15 sm:h-80"
                 loading="lazy"
               />
@@ -61,7 +61,7 @@ export default function About() {
 
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-brand-muted sm:text-base">
               <p>
-                Princeton Auto Care is the trusted name in auto repair and car
+                Princeton Auto Center is the trusted name in auto repair and car
                 performance upgrades in Princeton, NJ. We service all types of
                 vehicles, with a specialization in car servicing and
                 high-end repair. We're family-owned and operated, with a

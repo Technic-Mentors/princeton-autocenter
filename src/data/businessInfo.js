@@ -1,11 +1,11 @@
 export const businessInfo = {
-  name: "Princeton Auto Care",
+  name: "Princeton Auto Center",
   tagline: "Professional Auto Repair You Can Trust",
   phone: "(609) 924-2004",
   phoneHref: "tel:+16099242004",
   phone2: "(609) 731-9929",
   phone2Href: "tel:+16097319929",
-  email: "princetonautocare@gmail.com",
+  email: "support@princetonautocenter.us",
   address: {
     line1: "264 Washington Rd, Princeton, NJ 08540",
     full: "264 Washington Rd, Princeton, NJ 08540",
