@@ -33,7 +33,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-6xl"
           >
-            Professional <span className="text-brand-red">Auto Repair</span>{" "}
+            Professional <span className="text-brand-red">Auto Center</span>{" "}
             You Can Trust
           </motion.h1>
 
