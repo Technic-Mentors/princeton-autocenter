@@ -1,6 +1,5 @@
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import PageHero from "../components/common/PageHero";
-import Reveal from "../components/animations/Reveal";
 import Button from "../components/common/Button";
 import ContactForm from "../components/forms/ContactForm";
 import { businessInfo } from "../data/businessInfo";
@@ -20,6 +19,8 @@ const infoCards = [
 ];
 
 export default function Contact() {
+  const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(businessInfo.address.full)}`;
+
   return (
     <>
       <PageHero
@@ -34,7 +35,7 @@ export default function Contact() {
         <div className="container-px mx-auto max-w-7xl">
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {infoCards.map(({ icon: ItemIcon, label, value, href, value2, href2 }) => (
-              <Reveal key={label} className="flex items-center gap-4 rounded-2xl bg-brand-light p-6">
+              <div key={label} className="flex items-center gap-4 rounded-2xl bg-brand-light p-6">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-blue text-white">
                   <ItemIcon className="h-5 w-5" />
                 </span>
@@ -53,12 +54,12 @@ export default function Contact() {
                     </a>
                   )}
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
 
           <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-5">
-            <Reveal className="lg:col-span-3 rounded-2xl bg-brand-light p-6 sm:p-10">
+            <div className="lg:col-span-3 rounded-2xl bg-brand-light p-6 sm:p-10">
               <h2 className="text-2xl font-bold text-brand-navy">Send Us a Message</h2>
               <p className="mt-2 text-sm text-brand-muted">
                 Fill out the form and our team will get back to you as soon as possible.
@@ -66,9 +67,9 @@ export default function Contact() {
               <div className="mt-8">
                 <ContactForm />
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal delay={0.1} className="flex flex-col gap-6 lg:col-span-2">
+            <div className="flex flex-col gap-6 lg:col-span-2">
               <div className="rounded-2xl bg-brand-navy p-6 sm:p-8">
                 <div className="flex items-center gap-3">
                   <Clock className="h-5 w-5 text-brand-red" />
@@ -91,12 +92,24 @@ export default function Contact() {
                 <iframe
                   title="Princeton Auto Center location"
                   src={businessInfo.mapEmbedSrc}
-                  className="h-64 w-full"
+                  width="600"
+                  height="400"
+                  className="h-[280px] w-full sm:h-[350px] lg:h-[400px]"
+                  style={{ border: 0 }}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
                 />
               </div>
-            </Reveal>
+              <a
+                href={directionsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex font-bold text-brand-blue hover:text-brand-red"
+              >
+                Get Directions
+              </a>
+            </div>
           </div>
         </div>
       </section>

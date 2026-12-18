@@ -15,12 +15,12 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <AboutServices />
+      <FaqSection />
       <WhyChooseUs />
       <HowItWorks />
       <Testimonials />
       <CarTipsPreview />
       <PodcastTeaser />
-      <FaqSection />
       <GalleryCta />
     </>
   );
