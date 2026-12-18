@@ -21,9 +21,8 @@ export default function Hero() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-red px-4 py-1.5 text-xl font-black uppercase tracking-wider text-white shadow-lg shadow-brand-red/40 sm:rounded-none sm:bg-transparent sm:px-0 sm:py-0 sm:text-sm sm:font-bold sm:text-brand-red sm:shadow-none"
+            className="mb-4 inline-flex items-center gap-2 rounded-full bg-brand-red px-4 py-1.5 text-xl font-black uppercase tracking-wider text-white shadow-lg shadow-brand-red/40 sm:px-5 sm:py-2 sm:text-2xl lg:text-3xl"
           >
-            <span className="hidden h-[2px] w-8 bg-brand-red sm:block" />
             Princeton Auto Center
           </motion.span>
 
