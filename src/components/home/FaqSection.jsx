@@ -1,3 +1,5 @@
+import { CalendarPlus, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
 import FaqAccordion from "../services/FaqAccordion";
 import Reveal from "../animations/Reveal";
 import { generalFaqs } from "../../data/faqs";
@@ -24,6 +26,23 @@ export default function FaqSection() {
           </Reveal>
           <Reveal delay={0.1} className="mt-8">
             <FaqAccordion faqs={generalFaqs} />
+          </Reveal>
+          <Reveal delay={0.15} className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link
+              to="/appointments"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-brand-red px-5 py-3 text-sm font-bold text-white shadow-lg shadow-brand-red/20 transition-colors hover:bg-brand-red-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+            >
+              <CalendarPlus className="h-4 w-4" />
+              Book an Appointment
+            </Link>
+            <a
+              href={businessInfo.phoneHref}
+              aria-label={`Call Princeton Auto Center at ${businessInfo.phone}`}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-brand-navy/15 bg-white px-5 py-3 text-sm font-bold text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2"
+            >
+              <Phone className="h-4 w-4" />
+              Call {businessInfo.phone}
+            </a>
           </Reveal>
         </div>
 
