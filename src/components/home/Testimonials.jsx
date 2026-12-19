@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, ExternalLink, Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Star } from "lucide-react";
 import Reveal from "../animations/Reveal";
 import { businessInfo } from "../../data/businessInfo";
 
@@ -80,6 +80,7 @@ const googleVideos = [
 export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeVideoIndex, setActiveVideoIndex] = useState(0);
+  const [reviewsPaused, setReviewsPaused] = useState(false);
   const activeReview = reviews[activeIndex];
   const previousReview = reviews[(activeIndex - 1 + reviews.length) % reviews.length];
   const nextReview = reviews[(activeIndex + 1) % reviews.length];
@@ -88,12 +89,14 @@ export default function Testimonials() {
   const nextVideo = googleVideos[(activeVideoIndex + 1) % googleVideos.length];
 
   useEffect(() => {
+    if (reviewsPaused) return undefined;
+
     const intervalId = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % reviews.length);
     }, 3000);
 
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [reviewsPaused]);
 
   function showPreviousReview() {
     setActiveIndex((index) => (index - 1 + reviews.length) % reviews.length);
@@ -101,6 +104,16 @@ export default function Testimonials() {
 
   function showNextReview() {
     setActiveIndex((index) => (index + 1) % reviews.length);
+  }
+
+  function handleReviewKeyDown(event) {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showPreviousReview();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showNextReview();
+    }
   }
 
   return (
@@ -122,66 +135,90 @@ export default function Testimonials() {
         </Reveal>
 
         <Reveal delay={0.1} className="mx-auto mt-8 max-w-5xl">
-          <div className="relative min-h-[260px] sm:min-h-[280px]" aria-label="Customer reviews" aria-roledescription="carousel">
-            <article
-              aria-hidden="true"
-              className="absolute left-0 top-1/2 z-0 flex h-[200px] w-[37%] -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-brand-navy/10 bg-white p-5 text-left opacity-50 blur-[2px] sm:h-[220px]"
-            >
-              <ReviewCardContent review={previousReview} showGoogleLink={false} />
-            </article>
-            <article
-              aria-hidden="true"
-              className="absolute right-0 top-1/2 z-0 flex h-[200px] w-[37%] -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-brand-navy/10 bg-white p-5 text-left opacity-50 blur-[2px] sm:h-[220px]"
-            >
-              <ReviewCardContent review={nextReview} showGoogleLink={false} />
-            </article>
+          <div
+            role="region"
+            aria-label="Customer reviews"
+            aria-roledescription="carousel"
+            aria-keyshortcuts="ArrowLeft ArrowRight"
+            tabIndex={0}
+            onMouseEnter={() => setReviewsPaused(true)}
+            onTouchStart={() => setReviewsPaused(true)}
+            onFocusCapture={() => setReviewsPaused(true)}
+            onKeyDown={handleReviewKeyDown}
+          >
+            <div className="relative min-h-[260px] sm:min-h-[280px]">
+              <article
+                aria-hidden="true"
+                className="absolute left-0 top-1/2 z-0 flex h-[200px] w-[37%] -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-brand-navy/10 bg-white p-5 text-left opacity-50 blur-[2px] sm:h-[220px]"
+              >
+                <ReviewCardContent review={previousReview} showGoogleLink={false} />
+              </article>
+              <article
+                aria-hidden="true"
+                className="absolute right-0 top-1/2 z-0 flex h-[200px] w-[37%] -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-brand-navy/10 bg-white p-5 text-left opacity-50 blur-[2px] sm:h-[220px]"
+              >
+                <ReviewCardContent review={nextReview} showGoogleLink={false} />
+              </article>
 
-            <button
-              type="button"
-              onClick={showPreviousReview}
-              aria-label="Previous review"
-              className="absolute left-0 top-1/2 z-30 -translate-y-1/2 rounded-full border border-brand-navy/15 bg-white p-2 text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue sm:left-2"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </button>
-
-            <div className="absolute inset-x-10 top-1/2 z-20 -translate-y-1/2 sm:inset-x-[19%]">
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.article
-                  key={activeReview.url}
-                  initial={{ opacity: 0, y: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, y: -10, scale: 1 }}
-                  exit={{ opacity: 0, y: 0, scale: 0.96 }}
-                  transition={{ duration: 0.25 }}
-                  className="flex flex-col rounded-xl border border-brand-blue/20 bg-white p-4 text-left shadow-2xl shadow-brand-navy/15 sm:p-5"
-                >
-                  <ReviewCardContent review={activeReview} />
-                </motion.article>
-              </AnimatePresence>
-            </div>
-
-            <button
-              type="button"
-              onClick={showNextReview}
-              aria-label="Next review"
-              className="absolute right-0 top-1/2 z-30 -translate-y-1/2 rounded-full border border-brand-navy/15 bg-white p-2 text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue sm:right-2"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </button>
-          </div>
-          <div className="mt-4 flex justify-center gap-2">
-            {reviews.map((review, index) => (
               <button
-                key={review.url}
                 type="button"
-                onClick={() => setActiveIndex(index)}
-                aria-label={`Show review ${index + 1}`}
-                aria-current={index === activeIndex ? "true" : undefined}
-                className={`h-2 rounded-full transition-all ${
-                  index === activeIndex ? "w-6 bg-brand-blue" : "w-2 bg-brand-navy/25"
-                }`}
-              />
-            ))}
+                onClick={showPreviousReview}
+                aria-label="Previous review"
+                className="absolute left-0 top-1/2 z-30 -translate-y-1/2 rounded-full border border-brand-navy/15 bg-white p-2 text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue sm:left-2"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+
+              <div className="absolute inset-x-10 top-1/2 z-20 -translate-y-1/2 sm:inset-x-[19%]">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.article
+                    key={activeReview.url}
+                    initial={{ opacity: 0, y: 0, scale: 0.96 }}
+                    animate={{ opacity: 1, y: -10, scale: 1 }}
+                    exit={{ opacity: 0, y: 0, scale: 0.96 }}
+                    transition={{ duration: 0.25 }}
+                    aria-live={reviewsPaused ? "polite" : "off"}
+                    aria-atomic="true"
+                    className="flex flex-col rounded-xl border border-brand-blue/20 bg-white p-4 text-left shadow-2xl shadow-brand-navy/15 sm:p-5"
+                  >
+                    <ReviewCardContent review={activeReview} />
+                  </motion.article>
+                </AnimatePresence>
+              </div>
+
+              <button
+                type="button"
+                onClick={showNextReview}
+                aria-label="Next review"
+                className="absolute right-0 top-1/2 z-30 -translate-y-1/2 rounded-full border border-brand-navy/15 bg-white p-2 text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue sm:right-2"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="mt-4 flex items-center justify-center gap-3">
+              <div className="flex justify-center gap-2">
+                {reviews.map((review, index) => (
+                  <button
+                    key={review.url}
+                    type="button"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`Show review ${index + 1}`}
+                    aria-current={index === activeIndex ? "true" : undefined}
+                    className={`h-2 rounded-full transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue focus-visible:ring-offset-2 ${
+                      index === activeIndex ? "w-6 bg-brand-blue" : "w-2 bg-brand-navy/25"
+                    }`}
+                  />
+                ))}
+              </div>
+              <button
+                type="button"
+                onClick={() => setReviewsPaused((paused) => !paused)}
+                aria-label={reviewsPaused ? "Play automatic review rotation" : "Pause automatic review rotation"}
+                className="rounded-full border border-brand-navy/15 bg-white p-2 text-brand-navy transition-colors hover:border-brand-blue hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue"
+              >
+                {reviewsPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
         </Reveal>
 

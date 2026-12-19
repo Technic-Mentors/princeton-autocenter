@@ -12,6 +12,7 @@ import Contact from "./pages/Contact";
 import Appointments from "./pages/Appointments";
 import NotFound from "./pages/NotFound";
 import FloatingWhatsApp from "./components/common/FloatingWhatsApp";
+import MobileQuickActions from "./components/common/MobileQuickActions";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      <MobileQuickActions />
       <FloatingWhatsApp />
     </>
   );
