@@ -54,7 +54,7 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full">
       <div className="bg-brand-blue text-white">
-        <div className="container-px mx-auto flex max-w-7xl flex-col items-center justify-center gap-x-6 gap-y-1 py-2 text-xs font-bold sm:flex-row sm:justify-between sm:text-sm">
+        <div className="container-px mx-auto flex max-w-7xl flex-col items-center justify-center gap-x-6 gap-y-1 py-2 text-xs font-bold sm:flex-row sm:justify-between sm:text-sm lg:max-w-none lg:px-8 xl:px-10 2xl:px-14">
           <span className="inline-flex items-center gap-2 text-center">
             <MapPin className="h-4 w-4 shrink-0" />
             {businessInfo.address.full}
@@ -71,7 +71,7 @@ export default function Header() {
       <div
         className={`bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}
       >
-        <div className="container-px mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 py-2.5 lg:flex-nowrap lg:gap-x-0 lg:gap-y-0 lg:px-0 lg:pb-1.5">
+        <div className="container-px mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 py-2.5 lg:max-w-none lg:flex-nowrap lg:gap-x-0 lg:gap-y-0 lg:px-8 lg:pb-1.5 xl:px-10 2xl:px-14">
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logo}
@@ -80,7 +80,7 @@ export default function Header() {
             />
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex lg:gap-2.5">
+          <nav className="hidden items-center gap-7 lg:flex lg:gap-5 xl:gap-7 2xl:gap-9">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
@@ -110,19 +110,21 @@ export default function Header() {
             <NavLink to="/podcast" className={navLinkClass}>
               Our Podcast
             </NavLink>
-         
+            <NavLink to="/gallery" className={navLinkClass}>
+              Gallery
+            </NavLink>
             <NavLink to="/contact" className={navLinkClass}>
               Contact Us
             </NavLink>
           </nav>
 
-          <div className="hidden w-full flex-wrap items-center justify-end gap-x-8 lg:w-auto lg:flex-nowrap lg:gap-x-0 lg:flex">
+          <div className="hidden w-full flex-wrap items-center justify-end gap-x-8 lg:w-auto lg:flex-nowrap lg:flex-col lg:items-start lg:gap-x-0 lg:gap-y-1 lg:flex">
             <a
               href={businessInfo.phoneHref}
               className="flex items-center gap-0.5 font-extrabold tracking-wide text-brand-red transition-colors hover:text-brand-red-dark"
             >
               <Phone className="h-6 w-6 shrink-0" />
-              <span className="whitespace-nowrap text-3xl">
+              <span className="whitespace-nowrap text-[45px]">
                 {businessInfo.phone}
               </span>
             </a>
@@ -131,7 +133,7 @@ export default function Header() {
               className="flex items-center gap-0.5 font-extrabold tracking-wide text-brand-red transition-colors hover:text-brand-red-dark"
             >
               <Phone className="h-6 w-6 shrink-0" />
-              <span className="whitespace-nowrap text-3xl">
+              <span className="whitespace-nowrap text-[45px]">
                 {businessInfo.phone2}
               </span>
             </a>
