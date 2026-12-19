@@ -6,6 +6,7 @@ export default function ServiceImageCard({ service, selected, onSelect }) {
     <motion.button
       type="button"
       onClick={onSelect}
+      aria-pressed={selected}
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.98 }}
       className={`group relative flex items-center gap-3 rounded-xl border-2 p-2.5 text-left transition-colors duration-200 ${

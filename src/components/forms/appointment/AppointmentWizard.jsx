@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ChevronLeft,
@@ -15,9 +15,10 @@ import StepVehicle from "./StepVehicle";
 import StepCustomer from "./StepCustomer";
 import StepConfirm from "./StepConfirm";
 import BookingSuccess from "./BookingSuccess";
+import { createAppointment } from "../../../services/api/appointmentApi";
 
 const defaultValues = {
-  service: "",
+  services: [],
   make: "",
   model: "",
   year: "",
@@ -41,8 +42,8 @@ const stepperMap = {
 const stepHeaders = {
   1: {
     titleStart: "Choose Your ",
-    titleHighlight: "Service",
-    subtitle: "Select the service you need and pick a convenient date and time.",
+    titleHighlight: "Services",
+    subtitle: "Choose one or more services and pick a convenient date and time.",
   },
   2: {
     titleStart: "Vehicle ",
@@ -72,7 +73,7 @@ function validateStep(step, values) {
   const errors = {};
 
   if (step === 1) {
-    if (!values.service) errors.service = "Please select a service.";
+    if (!values.services?.length) errors.services = "Please select at least one service.";
     if (!values.date) errors.date = "Please select a date.";
     if (!values.time) errors.time = "Please select a time slot.";
   }
@@ -101,18 +102,37 @@ function validateStep(step, values) {
 }
 
 export default function AppointmentWizard({ initialValues }) {
+  const wizardRef = useRef(null);
   const [step, setStep] = useState(1);
-  const [values, setValues] = useState({ ...defaultValues, ...initialValues });
   const [errors, setErrors] = useState({});
   const [direction, setDirection] = useState(1);
   const [completed, setCompleted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  const [values, setValues] = useState(() => {
+    const initialServices = Array.isArray(initialValues?.services)
+      ? initialValues.services
+      : initialValues?.service
+        ? [initialValues.service]
+        : [];
+    return { ...defaultValues, ...initialValues, services: initialServices };
+  });
 
   const handleChange = (field, value) => {
     setValues((v) => ({ ...v, [field]: value }));
     if (errors[field]) setErrors((e) => ({ ...e, [field]: undefined }));
   };
 
-  const goNext = () => {
+  const scrollToWizardTop = () => {
+    if (!wizardRef.current) return;
+    const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    const top =
+      window.scrollY + wizardRef.current.getBoundingClientRect().top - headerHeight - 16;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
+
+  const goNext = async () => {
     const stepErrors = validateStep(step, values);
     if (Object.keys(stepErrors).length > 0) {
       setErrors(stepErrors);
@@ -120,11 +140,25 @@ export default function AppointmentWizard({ initialValues }) {
     }
     setErrors({});
     if (step === totalSteps) {
-      setCompleted(true);
+      setSubmitting(true);
+      setSubmitError("");
+      try {
+        await createAppointment({
+          ...values,
+          service: values.services[0],
+          services: values.services,
+        });
+        setCompleted(true);
+      } catch (error) {
+        setSubmitError(error.message || "Could not submit your appointment. Please try again.");
+      } finally {
+        setSubmitting(false);
+      }
       return;
     }
     setDirection(1);
     setStep((s) => Math.min(s + 1, totalSteps));
+    scrollToWizardTop();
   };
 
   const goBack = () => {
@@ -134,10 +168,11 @@ export default function AppointmentWizard({ initialValues }) {
   };
 
   const reset = () => {
-    setValues(defaultValues);
+    setValues({ ...defaultValues });
     setErrors({});
     setStep(1);
     setCompleted(false);
+    setSubmitError("");
   };
 
   const header = stepHeaders[step];
@@ -151,7 +186,7 @@ export default function AppointmentWizard({ initialValues }) {
   }
 
   return (
-    <div>
+    <div ref={wizardRef}>
       <motion.div
         key={`header-${step}`}
         initial={{ opacity: 0, y: -10 }}
@@ -194,6 +229,12 @@ export default function AppointmentWizard({ initialValues }) {
           </AnimatePresence>
         </div>
 
+        {submitError && (
+          <p role="alert" className="mt-4 text-right text-sm font-semibold text-brand-red">
+            {submitError}
+          </p>
+        )}
+
         <div className="mt-8 flex flex-col gap-5 border-t border-black/5 pt-6 sm:flex-row sm:items-center sm:justify-between">
           {step === 1 ? (
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
@@ -216,9 +257,10 @@ export default function AppointmentWizard({ initialValues }) {
           <button
             type="button"
             onClick={goNext}
-            className="inline-flex w-fit items-center gap-2 self-end rounded-full bg-brand-red px-7 py-3 text-sm font-bold text-white shadow-lg shadow-brand-red/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-red-dark"
+            disabled={submitting}
+            className="inline-flex w-fit items-center gap-2 self-end rounded-full bg-brand-red px-7 py-3 text-sm font-bold text-white shadow-lg shadow-brand-red/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-red-dark disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {step === totalSteps ? "Confirm Booking" : "Next Step"}
+            {submitting ? "Submitting..." : step === totalSteps ? "Confirm Booking" : "Next Step"}
             {step === totalSteps ? <CalendarCheck className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </button>
         </div>

@@ -22,18 +22,23 @@ export default function StepServiceSchedule({ values, errors, onChange }) {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
       <div className="lg:col-span-3">
-        <SectionLabel icon={Wrench} title="Select a Service" subtitle="Choose the service you'd like to book." />
+        <SectionLabel icon={Wrench} title="Select Services" subtitle="Choose one or more services for this appointment." />
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {services.map((service) => (
             <ServiceImageCard
               key={service.slug}
               service={service}
-              selected={values.service === service.slug}
-              onSelect={() => onChange("service", service.slug)}
+              selected={values.services.includes(service.slug)}
+              onSelect={() => {
+                const selectedServices = values.services.includes(service.slug)
+                  ? values.services.filter((slug) => slug !== service.slug)
+                  : [...values.services, service.slug];
+                onChange("services", selectedServices);
+              }}
             />
           ))}
         </div>
-        {errors.service && <p className="mt-2 text-xs text-brand-red">{errors.service}</p>}
+        {errors.services && <p className="mt-2 text-xs text-brand-red">{errors.services}</p>}
       </div>
 
       <div className="flex flex-col gap-6 lg:col-span-2">

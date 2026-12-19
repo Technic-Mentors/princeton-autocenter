@@ -1,4 +1,4 @@
-import { getServiceBySlug } from "../../../data/services";
+import { services } from "../../../data/services";
 
 function Row({ label, value }) {
   return (
@@ -10,7 +10,9 @@ function Row({ label, value }) {
 }
 
 export default function StepConfirm({ values }) {
-  const service = getServiceBySlug(values.service);
+  const selectedServices = services
+    .filter((service) => values.services.includes(service.slug))
+    .map((service) => service.title);
 
   return (
     <div>
@@ -18,7 +20,7 @@ export default function StepConfirm({ values }) {
       <p className="mt-1 text-sm text-brand-muted">Please review your details before confirming.</p>
 
       <div className="mt-6 rounded-2xl bg-brand-light p-6">
-        <Row label="Service" value={service?.title} />
+        <Row label="Services" value={selectedServices.join(", ")} />
         <Row label="Vehicle" value={`${values.year} ${values.make} ${values.model}`.trim()} />
         <Row label="Name" value={values.name} />
         <Row label="Email" value={values.email} />

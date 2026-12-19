@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import Button from "../../common/Button";
-import { getServiceBySlug } from "../../../data/services";
+import { services } from "../../../data/services";
 
 export default function BookingSuccess({ values, onReset }) {
-  const service = getServiceBySlug(values.service);
+  const selectedServices = services
+    .filter((service) => values.services.includes(service.slug))
+    .map((service) => service.title);
 
   return (
     <motion.div
@@ -23,7 +25,7 @@ export default function BookingSuccess({ values, onReset }) {
       <h2 className="text-2xl font-extrabold text-brand-navy">Appointment Request Received!</h2>
       <p className="max-w-md text-sm text-brand-muted">
         Thank you, {values.name.split(" ")[0] || "there"}. We've received your request for{" "}
-        <strong className="text-brand-navy">{service?.title}</strong> on{" "}
+        <strong className="text-brand-navy">{selectedServices.join(", ")}</strong> on{" "}
         <strong className="text-brand-navy">{values.date}</strong> at{" "}
         <strong className="text-brand-navy">{values.time}</strong>. Our team will call or email you shortly to confirm.
       </p>
