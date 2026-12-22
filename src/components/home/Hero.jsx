@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Button from "../common/Button";
+import ContactCard from "../common/ContactCard";
 import { images } from "../../data/images";
 
 export default function Hero() {
@@ -7,15 +8,15 @@ export default function Hero() {
     <section className="relative overflow-hidden bg-brand-navy">
       <div className="absolute inset-0">
         <img
-          src={images.heroWorkshop}
+          src={images.bmwShowroomGlow}
           alt="Princeton Auto Center workshop"
           className="h-full w-full object-cover object-center"
           loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/95 via-brand-navy/85 to-brand-navy/90 sm:bg-gradient-to-r sm:from-brand-navy sm:via-brand-navy/70 sm:to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/95 via-brand-navy/85 to-brand-navy/90 sm:bg-gradient-to-r sm:from-brand-navy sm:via-brand-navy/70 sm:to-transparent lg:from-brand-navy lg:via-brand-navy/75 lg:via-55% lg:to-brand-navy/45" />
       </div>
 
-      <div className="container-px relative mx-auto flex max-w-7xl flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:py-24">
+      <div className="container-px relative mx-auto flex max-w-7xl flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:gap-10 lg:py-24">
         <div className="max-w-2xl">
           <motion.span
             initial={{ opacity: 0, y: 16 }}
@@ -60,6 +61,8 @@ export default function Hero() {
             </Button>
           </motion.div>
         </div>
+
+        <ContactCard className="order-first lg:order-none lg:ml-auto" />
       </div>
     </section>
   );

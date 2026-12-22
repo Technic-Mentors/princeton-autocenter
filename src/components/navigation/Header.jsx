@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ChevronDown, Mail, MapPin, Menu, Phone } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import ServicesMenu from "./ServicesMenu";
 import MobileMenu from "./MobileMenu";
 import { logo } from "../../data/images";
-import { businessInfo } from "../../data/businessInfo";
 
 const navLinkClass = ({ isActive }) =>
   `relative py-2 lg:py-0 lg:text-[clamp(0.625rem,1vw,0.875rem)] text-sm font-semibold transition-colors hover:text-brand-blue ${
@@ -53,34 +52,19 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="bg-brand-blue text-white">
-        <div className="container-px mx-auto flex max-w-7xl flex-col items-center justify-center gap-x-6 gap-y-1 py-2 text-xs font-bold sm:flex-row sm:justify-between sm:text-sm lg:max-w-none lg:px-8 xl:px-10 2xl:px-14">
-          <span className="inline-flex items-center gap-2 text-center">
-            <MapPin className="h-4 w-4 shrink-0" />
-            {businessInfo.address.full}
-          </span>
-          <a
-            href={`mailto:${businessInfo.email}`}
-            className="inline-flex items-center gap-2 break-all text-center"
-          >
-            <Mail className="h-4 w-4 shrink-0" />
-            {businessInfo.email}
-          </a>
-        </div>
-      </div>
       <div
         className={`bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}
       >
-        <div className="container-px mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 py-2.5 lg:max-w-none lg:flex-nowrap lg:gap-x-0 lg:gap-y-0 lg:px-8 lg:pb-1.5 xl:px-10 2xl:px-14">
+        <div className="container-px relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 py-2.5 lg:max-w-none lg:flex-nowrap lg:gap-x-0 lg:gap-y-0 lg:px-8 lg:py-2 xl:px-10 2xl:px-14">
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logo}
               alt="Princeton Auto Center"
-              className="h-14 w-auto sm:h-16 lg:h-[clamp(5rem,9.3vw,7rem)]"
+              className="h-14 w-auto sm:h-16 lg:h-[clamp(3.75rem,6vw,5rem)]"
             />
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex lg:gap-5 xl:gap-7 2xl:gap-9">
+          <nav className="hidden items-center gap-7 lg:absolute lg:left-1/2 lg:top-1/2 lg:flex lg:-translate-x-1/2 lg:-translate-y-1/2 lg:gap-5 xl:gap-7 2xl:gap-9">
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
@@ -117,48 +101,6 @@ export default function Header() {
               Contact Us
             </NavLink>
           </nav>
-
-          <div className="hidden w-full flex-wrap items-center justify-end gap-x-8 lg:w-auto lg:flex-nowrap lg:flex-col lg:items-start lg:gap-x-0 lg:gap-y-1 lg:flex">
-            <a
-              href={businessInfo.phoneHref}
-              className="flex items-center gap-0.5 font-extrabold tracking-wide text-brand-red transition-colors hover:text-brand-red-dark"
-            >
-              <Phone className="h-6 w-6 shrink-0" />
-              <span className="whitespace-nowrap text-[45px]">
-                {businessInfo.phone}
-              </span>
-            </a>
-            <a
-              href={businessInfo.phone2Href}
-              className="flex items-center gap-0.5 font-extrabold tracking-wide text-brand-red transition-colors hover:text-brand-red-dark"
-            >
-              <Phone className="h-6 w-6 shrink-0" />
-              <span className="whitespace-nowrap text-[45px]">
-                {businessInfo.phone2}
-              </span>
-            </a>
-          </div>
-
-          <div className="flex flex-col items-center gap-0.5 lg:hidden">
-            <a
-              href={businessInfo.phoneHref}
-              className="flex items-center gap-1 font-extrabold tracking-wide text-brand-red"
-            >
-              <Phone className="h-3 w-3 shrink-0 min-[350px]:h-4 min-[350px]:w-4" />
-              <span className="whitespace-nowrap text-xs min-[350px]:text-base">
-                {businessInfo.phone}
-              </span>
-            </a>
-            <a
-              href={businessInfo.phone2Href}
-              className="flex items-center gap-1 font-extrabold tracking-wide text-brand-red"
-            >
-              <Phone className="h-3 w-3 shrink-0 min-[350px]:h-4 min-[350px]:w-4" />
-              <span className="whitespace-nowrap text-xs min-[350px]:text-base">
-                {businessInfo.phone2}
-              </span>
-            </a>
-          </div>
 
           <button
             onClick={() => setMobileOpen(true)}

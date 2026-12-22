@@ -5,7 +5,6 @@ import PageHero from "../components/common/PageHero";
 import StaggerGrid, { staggerItem } from "../components/animations/StaggerGrid";
 import Lightbox from "../components/common/Lightbox";
 import { galleryCategories, galleryImages } from "../data/gallery";
-import { images } from "../data/images";
 
 export default function Gallery() {
   const [category, setCategory] = useState("All");
@@ -29,7 +28,6 @@ export default function Gallery() {
         eyebrow="Our Gallery"
         title="A Look Inside Princeton Auto Center"
         description="Browse our workshop, equipment, and real repairs across every category of service we offer."
-        image={images.checkeredRacing}
         crumb="Gallery"
       />
 

@@ -23,7 +23,6 @@ export default function About() {
         eyebrow="About Us"
         title="About Princeton Auto Center"
         description="Family-owned, ASE certified, and committed to 100% customer satisfaction in Princeton, NJ."
-        image={images.workshopLight}
         crumb="About Us"
       />
 

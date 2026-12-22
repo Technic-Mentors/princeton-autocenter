@@ -3,7 +3,6 @@ import ServiceCard from "../components/services/ServiceCard";
 import StaggerGrid from "../components/animations/StaggerGrid";
 import Button from "../components/common/Button";
 import { services } from "../data/services";
-import { images } from "../data/images";
 
 export default function Services() {
   return (
@@ -12,7 +11,6 @@ export default function Services() {
         eyebrow="Our Services"
         title="Our Services"
         description="Scheduled maintenance, flat tire and brake repairs, battery replacement, diagnostics, and engine overhauls—with free local pickup and delivery."
-        image={images.speedometerBackground}
         crumb="Services"
       />
 

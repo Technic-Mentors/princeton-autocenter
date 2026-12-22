@@ -20,6 +20,7 @@ export const images = {
   speedometerBackground: "/images/15-speedometer-background.jpg",
   tireTreadTexture: "/images/16-tire-tread-texture.jpg",
   blueCarMotion: "/images/17-blue-car-motion-background.jpg",
+  bmwShowroomGlow: "/images/18-bmw-showroom-glow.jpg",
 };
 
 // Dedicated per-service illustrative images (hero + service cards).

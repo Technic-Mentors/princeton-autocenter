@@ -6,7 +6,6 @@ import Reveal from "../components/animations/Reveal";
 import StaggerGrid, { staggerItem } from "../components/animations/StaggerGrid";
 import { motion } from "framer-motion";
 import { blogPosts, blogCategories } from "../data/blogPosts";
-import { images } from "../data/images";
 
 function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString("en-US", {
@@ -40,7 +39,6 @@ export default function CarTips() {
         eyebrow="Car Tips"
         title="Advice to Keep You Safely on the Road"
         description="Practical maintenance tips, diagnostics advice, and seasonal checklists from our technicians."
-        image={images.speedometerCar}
         crumb="Car Tips"
       />
 

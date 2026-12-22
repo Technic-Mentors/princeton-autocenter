@@ -4,7 +4,6 @@ import Reveal from "../components/animations/Reveal";
 import StaggerGrid, { staggerItem } from "../components/animations/StaggerGrid";
 import { motion } from "framer-motion";
 import { podcastInfo, podcastEpisodes } from "../data/podcastEpisodes";
-import { images } from "../data/images";
 
 export default function Podcast() {
   return (
@@ -13,7 +12,6 @@ export default function Podcast() {
         eyebrow="Our Podcast"
         title={podcastInfo.showName}
         description={podcastInfo.description}
-        image={images.autoIllustration}
         crumb="Our Podcast"
       />
 

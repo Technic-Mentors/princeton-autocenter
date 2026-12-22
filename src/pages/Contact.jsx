@@ -3,7 +3,6 @@ import PageHero from "../components/common/PageHero";
 import Button from "../components/common/Button";
 import ContactForm from "../components/forms/ContactForm";
 import { businessInfo } from "../data/businessInfo";
-import { images } from "../data/images";
 
 const infoCards = [
   {
@@ -27,7 +26,6 @@ export default function Contact() {
         eyebrow="Contact Us"
         title="We're Here to Help"
         description="Reach out with any questions, or book an appointment and we'll take it from there."
-        image={images.workshopLight}
         crumb="Contact Us"
       />
 
