@@ -19,13 +19,13 @@ export default function ContactCard({ className = "", delay = 0.25 }) {
           <div className="min-w-0">
             <a
               href={businessInfo.phoneHref}
-              className="block text-xl font-black text-white transition-colors hover:text-brand-red sm:text-2xl"
+              className="block text-2xl font-black text-white transition-colors hover:text-brand-red sm:text-3xl"
             >
               {businessInfo.phone}
             </a>
             <a
               href={businessInfo.phone2Href}
-              className="block text-xl font-black text-white transition-colors hover:text-brand-red sm:text-2xl"
+              className="block text-2xl font-black text-white transition-colors hover:text-brand-red sm:text-3xl"
             >
               {businessInfo.phone2}
             </a>
