@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { DiagonalAccent } from "./Decorative";
-import ContactCard from "./ContactCard";
 import { images } from "../../data/images";
 
 export default function PageHero({ eyebrow, title, description, crumb }) {
@@ -17,7 +16,7 @@ export default function PageHero({ eyebrow, title, description, crumb }) {
       <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/95 via-brand-navy/85 to-brand-navy/90 sm:bg-gradient-to-r sm:from-brand-navy sm:via-brand-navy/70 sm:to-transparent lg:from-brand-navy lg:via-brand-navy/75 lg:via-55% lg:to-brand-navy/45" />
       <DiagonalAccent className="right-[-80px] bottom-[-120px] opacity-60" />
 
-      <div className="container-px relative mx-auto flex max-w-7xl flex-col gap-8 lg:flex-row lg:items-center lg:gap-10">
+      <div className="container-px relative mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -42,8 +41,6 @@ export default function PageHero({ eyebrow, title, description, crumb }) {
             <p className="mt-2 max-w-xl text-sm text-white/70 sm:text-base">{description}</p>
           )}
         </motion.div>
-
-        <ContactCard className="order-first lg:order-none lg:ml-auto" />
       </div>
     </section>
   );

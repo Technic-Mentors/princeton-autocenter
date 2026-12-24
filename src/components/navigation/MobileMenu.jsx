@@ -1,6 +1,6 @@
 import { Link, NavLink } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronDown } from "lucide-react";
+import { X, ChevronDown, Phone } from "lucide-react";
 import { useState } from "react";
 import { services } from "../../data/services";
 import { businessInfo } from "../../data/businessInfo";
@@ -116,6 +116,22 @@ export default function MobileMenu({ open, onClose }) {
             >
               Book an Appointment
             </Link>
+
+            <div className="mt-6 flex flex-col items-center gap-3 text-center">
+              {[businessInfo.phone, businessInfo.phone2].map((phone, index) => {
+                const phoneHref = index === 0 ? businessInfo.phoneHref : businessInfo.phone2Href;
+                return (
+                  <a
+                    key={phoneHref}
+                    href={phoneHref}
+                    className="inline-flex items-center gap-2 text-lg font-extrabold text-white transition-colors hover:text-brand-red"
+                  >
+                    <Phone className="h-4 w-4 shrink-0 text-brand-red" />
+                    {phone}
+                  </a>
+                );
+              })}
+            </div>
 
             <div className="mt-8 flex items-center gap-4">
               <a

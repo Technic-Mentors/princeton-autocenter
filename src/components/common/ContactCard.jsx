@@ -41,9 +41,10 @@ export default function ContactCard({ className = "", delay = 0.25 }) {
           <div className="min-w-0">
             <a
               href={`mailto:${businessInfo.email}`}
-              className="block break-all text-xl font-black text-white transition-colors hover:text-brand-red sm:text-2xl"
+              className="block break-words text-lg font-black text-white transition-colors hover:text-brand-red sm:text-xl"
             >
-              {businessInfo.email}
+              {businessInfo.email.split("@")[0]}
+              <wbr />@{businessInfo.email.split("@")[1]}
             </a>
           </div>
         </div>

@@ -37,4 +37,4 @@ export const serviceImages = {
   oilLubeFilter: "/images/services/10-oil-lube-filter-change.jpg",
 };
 
-export const logo = "/assets/logo.png";
+export const logo = "/assets/auto-center-logo.png";

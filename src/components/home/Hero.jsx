@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
+import { Mail, MapPin } from "lucide-react";
 import Button from "../common/Button";
-import ContactCard from "../common/ContactCard";
+import { businessInfo } from "../../data/businessInfo";
 import { images } from "../../data/images";
 
 export default function Hero() {
@@ -16,7 +17,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-brand-navy/95 via-brand-navy/85 to-brand-navy/90 sm:bg-gradient-to-r sm:from-brand-navy sm:via-brand-navy/70 sm:to-transparent lg:from-brand-navy lg:via-brand-navy/75 lg:via-55% lg:to-brand-navy/45" />
       </div>
 
-      <div className="container-px relative mx-auto flex max-w-7xl flex-col gap-8 py-16 sm:py-20 lg:flex-row lg:items-center lg:gap-10 lg:py-24">
+      <div className="container-px relative mx-auto max-w-7xl py-16 sm:py-20 lg:py-24">
         <div className="max-w-2xl">
           <motion.span
             initial={{ opacity: 0, y: 16 }}
@@ -27,11 +28,30 @@ export default function Hero() {
             Princeton Auto Center
           </motion.span>
 
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.05 }}
+            className="mb-4 flex flex-col items-start gap-2 sm:flex-row sm:flex-wrap sm:items-center"
+          >
+            <a
+              href={`mailto:${businessInfo.email}`}
+              className="inline-flex items-center gap-2 rounded-full bg-brand-red px-3.5 py-1.5 text-xs font-extrabold text-white shadow-lg shadow-brand-red/40 transition-colors hover:bg-brand-red/90 sm:text-sm"
+            >
+              <Mail className="h-3.5 w-3.5 shrink-0" />
+              {businessInfo.email}
+            </a>
+            <span className="inline-flex items-center gap-2 rounded-full bg-brand-red px-3.5 py-1.5 text-xs font-extrabold text-white shadow-lg shadow-brand-red/40 sm:text-sm">
+              <MapPin className="h-3.5 w-3.5 shrink-0" />
+              {businessInfo.address.full}
+            </span>
+          </motion.div>
+
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-6xl"
+            className="text-3xl font-extrabold leading-[1.1] text-white sm:text-4xl lg:text-5xl"
           >
             Professional <span className="text-brand-red">Auto Center</span>{" "}
             You Can Trust
@@ -61,8 +81,6 @@ export default function Hero() {
             </Button>
           </motion.div>
         </div>
-
-        <ContactCard className="order-first lg:order-none lg:ml-auto" />
       </div>
     </section>
   );
