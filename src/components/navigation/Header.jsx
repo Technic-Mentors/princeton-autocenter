@@ -56,7 +56,7 @@ export default function Header() {
       <div
         className={`bg-white transition-shadow duration-300 ${scrolled ? "shadow-md" : ""}`}
       >
-        <div className="container-px relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 py-2 lg:max-w-none lg:flex-nowrap lg:gap-x-0 lg:gap-y-0 lg:px-10 lg:py-1.5 xl:px-12 2xl:px-16">
+        <div className="container-px relative mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-3 py-2 lg:max-w-none lg:flex-nowrap lg:gap-x-0 lg:gap-y-0 lg:px-6 lg:py-1.5 xl:px-9 2xl:px-12">
           <Link to="/" className="flex items-center gap-2">
             <img
               src={logo}
@@ -128,7 +128,7 @@ export default function Header() {
                 <a
                   key={phoneHref}
                   href={phoneHref}
-                  className="inline-flex items-center gap-2 whitespace-nowrap text-[clamp(1.5rem,3.3vw,2.5rem)] font-extrabold leading-none text-brand-red transition-colors hover:text-brand-blue"
+                  className="inline-flex items-center gap-2 whitespace-nowrap text-[clamp(1.5rem,3.3vw,2.0625rem)] font-extrabold leading-none text-brand-red transition-colors hover:text-brand-blue"
                 >
                   <Phone className="h-[0.55em] w-[0.55em] shrink-0 text-brand-red" />
                   {phone}
